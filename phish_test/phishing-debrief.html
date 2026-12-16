@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About that email</title>
+<style>
+  :root{
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --line:#e6e8ec;
+    --text:#1f2328;
+    --muted:#656d76;
+    --accent:#2f6f4f;      /* calm green for the real-poll action */
+    --accent-dim:#eaf3ee;
+    --flag:#8a6d3b;        /* muted amber for the tells, not red */
+    --flag-dim:#f4efe4;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);line-height:1.6;
+    display:flex;justify-content:center;
+    padding:44px 18px 80px;
+  }
+  .wrap{width:100%;max-width:600px}
+
+  .intro{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:26px 26px 24px;
+  }
+  .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 10px;
+  }
+  h1{margin:0 0 10px;font-size:25px;letter-spacing:-.01em}
+  .intro p{margin:0;color:var(--muted);font-size:15px}
+
+  .cta{
+    margin-top:14px;
+    background:var(--accent-dim);border:1px solid #cfe3d8;
+    border-radius:14px;padding:20px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .cta .t{font-size:15px}
+  .cta .t b{display:block;font-size:16px;margin-bottom:2px;color:var(--text)}
+  .cta .t span{color:var(--muted)}
+  .btn{
+    display:inline-block;text-decoration:none;white-space:nowrap;
+    background:var(--accent);color:#fff;font-weight:600;
+    padding:12px 22px;border-radius:9px;font-size:15px;
+    transition:filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.07)}
+
+  .section-label{
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin:34px 0 14px;
+  }
+  .flags{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .flags li{
+    display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;
+  }
+  .flags .no{
+    font-family:var(--mono);font-size:13px;color:var(--flag);
+    background:var(--flag-dim);border-radius:6px;
+    width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .flags b{display:block;font-size:15px;margin-bottom:2px}
+  .flags span{color:var(--muted);font-size:14px}
+  .flags code{font-family:var(--mono);font-size:13px;color:var(--text);
+    background:#f0f1f3;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+
+  footer{margin-top:26px;text-align:center;color:var(--muted);
+    font-size:13px;font-family:var(--mono)}
+
+  @media (max-width:440px){
+    body{padding:28px 14px 60px}
+    h1{font-size:22px}
+    .cta{flex-direction:column;align-items:stretch;gap:14px}
+    .btn{text-align:center;padding:14px 22px}   /* full-width, bigger thumb target */
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+
+    <section class="intro">
+      <p class="kicker">Heads-up</p>
+      <h1>That availability email was a phishing test.</h1>
+      <p>It was run as part of the workshop. Nothing was collected and there's nothing wrong with your account &mdash; but if you clicked it, that's worth a second look at why.</p>
+    </section>
+
+    <div class="cta">
+      <div class="t">
+        <b>Still need your availability</b>
+        <span>This one's the real poll.</span>
+      </div>
+      <!-- Replace the href with your actual Datumprikker poll URL -->
+      <a class="btn" href="https://datumprikker.nl/pwxmj94mpidvsapj">Open Datumprikker &rarr;</a>
+    </div>
+
+    <p class="section-label">What could have tipped you off</p>
+    <ul class="flags">
+      <li>
+        <span class="no">1</span>
+        <div><b>It knew your name</b><span>The greeting used your real name pulled straight from your university email address. </span></div>
+      </li>
+      <li>
+        <span class="no">2</span>
+        <div><b>The sender domain didn't match</b><span>It looked official, but the address wasn't a real university or Datumprikker domain. Read the <code>@</code>, not the display name.</span></div>
+      </li>
+      <li>
+        <span class="no">3</span>
+        <div><b>The link text lied about where it went</b><span>It read <code>datumprikker.nl/&hellip;</code> but pointed here instead. Hover or long-press a link to see its real destination first.</span></div>
+      </li>
+      <li>
+        <span class="no">4</span>
+        <div><b>It pushed you to hurry</b><span>"Within 48 hours, or else." Urgency is there to stop you checking. A real scheduling request can wait while you verify it.</span></div>
+      </li>
+    </ul>
+
+    <footer>Phishing awareness demo</footer>
+  </main>
+</body>
+</html>
